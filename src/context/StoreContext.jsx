@@ -5,17 +5,18 @@ export const StoreContext = createContext(null);
 
 const StoreContextProvider = (props) => {
   const [cartItems, setCartItems] = useState({});
+  const [discount, setDiscount] = useState(0);
 
   const addToCart = (itemId) => {
     if (!cartItems[itemId]) {
-      setCartItems((prev) => ({...prev, [itemId]:1}));
+      setCartItems((prev) => ({ ...prev, [itemId]: 1 }));
     } else {
-      setCartItems((prev) => ({...prev, [itemId]:prev[itemId]+1}));
+      setCartItems((prev) => ({ ...prev, [itemId]: prev[itemId] + 1 }));
     }
   };
 
   const removeFromCart = (itemId) => {
-    setCartItems((prev) => ({ ...prev,[itemId]:prev[itemId]-1}));
+    setCartItems((prev) => ({ ...prev, [itemId]: prev[itemId] - 1 }));
   };
 
   const getTotalCartAmount = () => {
@@ -24,12 +25,10 @@ const StoreContextProvider = (props) => {
       if (cartItems[item] > 0) {
         let itemInfo = food_list.find((product) => product._id === item);
         totalAmount += itemInfo.price * cartItems[item];
-        }
       }
-      return totalAmount;
     }
-    
-  
+    return totalAmount;
+  };
 
   const contextValue = {
     food_list,
@@ -37,7 +36,9 @@ const StoreContextProvider = (props) => {
     setCartItems,
     addToCart,
     removeFromCart,
-    getTotalCartAmount
+    getTotalCartAmount,
+    discount,
+    setDiscount,
   };
 
   return (
